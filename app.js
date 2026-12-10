@@ -16,7 +16,7 @@ const API = 'https://script.google.com/macros/s/AKfycbwu3e56YFp7zLysy45YXyvyMbU2
 const cloud = { ok: null, rows: null, at: '' };
 const api = body => fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ site: SITE }, body)) }).then(r => r.json());
 let pushT = 0;
-const push = () => { const u = DB.users[DB.cur]; if (!u || !u.pin) return; clearTimeout(pushT); pushT = setTimeout(() => { const all = score(u), tf = Object.values(u.tf || {}).reduce((a, b) => a + b.length, 0); api({ action: 'save', name: u.name, pin: u.pin, score: { all, p: all - tf, t: tf, f: 0, n: solvedN(u) }, data: { res: u.res, tf: u.tf, watched: u.watched, games: u.games } }).then(r => { cloud.ok = !!r.ok; loadBoard(); }).catch(() => { cloud.ok = false; renderBoard(); }); }, 1200); };
+const push = () => { const u = DB.users[DB.cur]; if (!u || !u.pin) return; clearTimeout(pushT); pushT = setTimeout(() => { const all = score(u), tf = Object.values(u.tf || {}).reduce((a, b) => a + b.length, 0); api({ action: 'save', name: u.name, pin: u.pin, score: { all, p: all - tf, t: tf, f: 0, n: solvedN(u) }, data: { res: u.res, tf: u.tf, watched: u.watched, games: u.games, r: u.r || null } }).then(r => { cloud.ok = !!r.ok; loadBoard(); }).catch(() => { cloud.ok = false; renderBoard(); }); }, 1200); };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} push(); };
 function loadBoard() { fetch(API + '?site=' + SITE).then(r => r.json()).then(j => { if (j.ok) { cloud.rows = j.board; cloud.ok = true; const d = new Date(); cloud.at = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); renderBoard(); } }).catch(() => { cloud.ok = false; renderBoard(); }); }
 const U = () => DB.users[DB.cur] || GUEST;
@@ -45,13 +45,13 @@ function auth(msg) {
   <p class="err" id="au-err"></p><div class="rowb"><button class="btn r" id="au-go" type="button">Кіру</button><button class="btn g" id="au-x" type="button">Жабу</button></div>`;
   const err = t => $('#au-err').textContent = t, btn = $('#au-go');
   $('#au-x').onclick = () => d.close();
-  const pick = x => ({ res: x.res || {}, tf: x.tf || {}, watched: x.watched || {}, games: x.games || {} });
+  const pick = x => ({ res: x.res || {}, tf: x.tf || {}, watched: x.watched || {}, games: x.games || {}, r: x.r || null });
   const finish = (name, cls, pin, data, created, offline) => {
     const id = 'u:' + name.toLowerCase(), old = DB.users[id];
     const cand = [data, old && old.pin === pin ? old : null].filter(Boolean).map(pick);
     const u = { name, cls, pin, created: (old && old.created) || today(), res: {}, tf: {}, watched: {}, games: {} };
     if (cand.length) Object.assign(u, cand.sort((a, b) => score(b) - score(a))[0]);
-    else if (created) { Object.assign(u, pick(GUEST)); GUEST.res = {}; GUEST.tf = {}; GUEST.watched = {}; GUEST.games = {}; }
+    else if (created) { Object.assign(u, pick(GUEST)); GUEST.res = {}; GUEST.tf = {}; GUEST.watched = {}; GUEST.games = {}; GUEST.r = null; }
     DB.users[id] = u; DB.cur = id; save(); d.close(); head(); route(); loadBoard();
     toast(offline ? 'Сервер қолжетімсіз: нәтиже әзірге осы құрылғыда' : created ? 'Аккаунт ашылды!' : 'Қош келдің, ' + name + '!');
   };
@@ -187,15 +187,15 @@ function check(p, r) {
       if (ok && q.note) { const k = Object.keys(q.note).find(k => close(v, +k, tol)); if (k) msg = q.note[k]; }
       if (!ok && q.traps) { const k = Object.keys(q.traps).find(k => close(v, +k, .01)); if (k) msg = q.traps[k]; }
     }
-    if (ok) { r.parts[i] = true; el.disabled = true; mk.textContent = '✓'; mk.style.color = 'var(--grn)'; fb.className = 'fb ok'; fb.textContent = msg || 'Дұрыс!'; }
-    else { all = false; mk.textContent = '✗'; mk.style.color = 'var(--red)'; fb.className = 'fb no'; fb.textContent = msg || 'Әзірге дұрыс емес. Суретті қайта қара немесе кеңесті аш.'; }
+    if (ok) { r.parts[i] = true; el.disabled = true; mk.textContent = '✓'; mk.style.color = 'var(--grn)'; fb.className = 'fb ok'; fb.textContent = msg || REFLEX.praise(); }
+    else { all = false; mk.textContent = '✗'; mk.style.color = 'var(--red)'; fb.className = 'fb no'; fb.textContent = msg ? msg + ' ' + REFLEX.cheer() : REFLEX.cheer(); }
   });
   if (!any) return;
   r.tries++; r.at = today();
   if (p.parts.every((q, i) => r.parts[i])) {
     r.solved = true; r.pts = r.sol ? 0 : r.hint ? 7 : 10;
     $('#tot').className = 'fb ok'; $('#tot').textContent = r.pts ? `Шешілді! +${r.pts} ұпай` : 'Шешілді! Шешімді көргендіктен ұпай берілмеді.';
-    $('#ans button[type=submit]').disabled = true; $('#solb').textContent = 'Шығару жолы мен жауабы'; if (r.pts) toast(`+${r.pts} ұпай!`);
+    $('#ans button[type=submit]').disabled = true; $('#solb').textContent = 'Шығару жолы мен жауабы'; const nn = solvedN(); if ([1, 5, 10, 15, 20].includes(nn)) REFLEX.milestone(nn, P.length); else if (r.pts) toast(`+${r.pts} ұпай!`);
   } else $('#tot').textContent = `Талпыныс: ${r.tries}`;
   $('#solb').hidden = false; save(); head();
 }
@@ -256,6 +256,14 @@ function renderBoard() {
   document.getElementById('brf').onclick = loadBoard;
 }
 
+function vReflex() {
+  const MAXC = P.length * 10 + Object.values(TF).reduce((a, b) => a + b.length, 0);
+  app.innerHTML = `<section class="band dots"><div class="wrap"><h2>Рефлексия: менің суперқаһарман сапарым</h2><p class="lead">Сабақты қорытындыла: бүгін қандай кейіпкер болдың, не үйрендің, кімге алғыс айтасың? Соңында жеке куәлігіңді аласың!</p><div id="rxbox"></div></div></section>`;
+  REFLEX.mount($('#rxbox'), { moodTitle: 'Бүгінгі сабақтан кейін сен қандай кейіпкерсің?', certTitle: 'Суперқаһарман куәлігі', moods: [['a', '💥', 'БАМ! Бәрін түсіндім'], ['b', '⭐', 'Көбін түсіндім'], ['c', '💭', 'Сұрақтарым бар'], ['d', '🆘', 'Көмек керек']],
+    get: () => U().r, set: r => { U().r = r; save(); head(); }, who: () => ({ name: logged() ? U().name : 'Қонақ', cls: U().cls || '' }),
+    summary: () => ({ pc: Math.round(score() / MAXC * 100), line: `${score()} / ${MAXC} ұпай · ${solvedN()} / ${P.length} комикс-есеп шешілді` }) });
+}
+
 /* ---------------- router ---------------- */
 function route() {
   window.SIMLIB && window.SIMLIB.stop(); window.GAMELIB && window.GAMELIB.stop();
@@ -267,6 +275,7 @@ function route() {
   else if (h === 'games') { app.innerHTML = '<section class="band"><div class="wrap" id="gw"></div></section>'; window.GAMELIB.page($('#gw')); }
   else if (h === 'qr') vQR();
   else if (h === 'teacher') vTeacher();
+  else if (h === 'reflex') vReflex();
   else if (h === 'me') { vMe(); renderBoard(); loadBoard(); }
   else { r = 'home'; vHome(); }
   $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r));
