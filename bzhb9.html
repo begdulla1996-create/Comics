@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 сынып БЖБ: Тартылыс</title>
+<meta name="claude:search" content="9 сыныпқа арналған БЖБ дайындық беті: Бүкіләлемдік тартылыс заңы, ғарыштық жылдамдықтар, үдеумен қозғалатын дененің салмағы. Конспект, 20 есеп жауабын тексерумен, 20 тест, 3 симуляция, 5 функционалдық сауаттылық тапсырмасы, ұпай мен оқушылар рейтингі. Ғарыштық комикс стиліндегі безендіру.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday study tool for a 9th-grade class before a unit test; bright, comic, confident
+   IDEA   a PHYSICS COMICS mission briefing: a launch-control board of tasks, points and a crew ranking
+   PICTURE starry hero with Earth, orbit and rocket; the simulations are the large working pictures
+   COLOUR night-navy hero, comic yellow, hero blue, action red, white paper; dark theme = navy paper
+   TYPE   Unbounded titles (Kazakh Cyrillic), Nunito text
+   LAYOUT sticky nav to six sections; each section one band; stacks below 760px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1230);--paper:light-dark(#ffffff,#141c45);--ink:light-dark(#111216,#f2f0e8);--mut:light-dark(#4a4d57,#b9bdd6);--line:light-dark(#111216,#dfe3ff);--yel:#ffd23f;--blu:light-dark(#1d4ed8,#6f9bff);--red:light-dark(#d62839,#ff5a67);--grn:light-dark(#178a4c,#4fd18b);--tint:light-dark(#eef3ff,#1b2658);--dot:light-dark(rgba(17,18,22,.08),rgba(255,255,255,.07))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Unbounded,Nunito,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,42px);font-weight:800}h3{font-size:clamp(18px,2.1vw,22px);font-weight:800}
+[hidden]{display:none!important}
+button,input,select{font:inherit;font-size:16px}
+a{color:var(--blu)}
+.band{padding:clamp(28px,4.5vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dots{background-image:radial-gradient(var(--dot) 1.3px,transparent 1.7px);background-size:11px 11px}
+.panel{background:var(--paper);border:3px solid var(--line);border-radius:8px;box-shadow:6px 6px 0 var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:3px solid var(--line);border-radius:999px;background:var(--yel);color:#111216;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.b{background:var(--blu);color:#fff}.btn.r{background:var(--red);color:#fff}.btn.g{background:var(--paper);color:var(--ink)}.btn.k{background:var(--grn);color:#fff}
+.btn.s{min-height:38px;padding:5px 14px;font-size:15px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lead{font-size:18px;color:var(--mut);max-width:66ch;margin:10px 0 0}
+.chip{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);white-space:nowrap}
+.lvA{background:#c9f2d7;color:#111}.lvB{background:var(--yel);color:#111}.lvC{background:#ffc2c8;color:#111}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{min-height:1.4em;font-weight:800;margin:0}.fb.ok{color:var(--grn)}.fb.no{color:var(--red)}
+.box{border:2px dashed var(--line);border-radius:8px;padding:12px 16px;background:var(--tint)}
+.box ol{margin:0;padding-left:1.3em}.box li{margin:4px 0}
+.f{font-family:Georgia,'Times New Roman',serif;font-size:19px;font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* nav */
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:3px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px)}
+.logo{font:900 17px Unbounded,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}.logo b{color:var(--red)}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav a{flex:none;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px}
+.nav a:hover{background:var(--tint)}
+.me{flex:none;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;background:var(--yel);color:#111;border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;cursor:pointer;white-space:nowrap}
+.me b{background:#111;color:var(--yel);border-radius:999px;padding:2px 10px}
+@media(max-width:640px){.logo{font-size:13px}.me span{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="#top">PHYSICS <b>COMICS</b> · 9</a>
+  <nav class="nav" aria-label="Бөлімдер"><a href="#konspekt">Конспект</a><a href="#esep">20 есеп</a><a href="#test">20 тест</a><a href="#sim">Симуляция</a><a href="#fs">Функционалдық сауаттылық</a><a href="#reyting">Рейтинг</a></nav>
+  <button class="me" id="mebtn" type="button"><span id="mename">Кіру / Тіркелу</span><b id="mepts">0</b></button>
+</div></header>
+
+<style>
+.hero{background:#0e1640;color:#fff;border-bottom:3px solid var(--line);position:relative;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,66px);font-weight:900;color:var(--yel);text-shadow:4px 4px 0 #d62839}
+.hero p{color:#dfe5ff;font-size:18px;max-width:52ch;margin:14px 0 0}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .chip{background:#1b2a78;color:#fff;border-color:#dfe3ff}
+.hero svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.stats a{padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.stats b{display:block;font:900 26px Unbounded,sans-serif;color:var(--red);line-height:1.1}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap grid">
+    <div>
+      <h1>Тартылыс, ғарыш және салмақ</h1>
+      <p>9 сынып физикасы бойынша БЖБ-ға дайындық. Конспектті оқы, есеп шығар, тест тапсыр, симуляцияда тексер. Әр дұрыс жауап ұпай әкеледі, ал рейтингте сыныптастарыңмен жарысасың.</p>
+      <div class="chips"><span class="chip">Бүкіләлемдік тартылыс заңы</span><span class="chip">Ғарыштық жылдамдықтар</span><span class="chip">Үдеумен қозғалатын дененің салмағы</span></div>
+    </div>
+    <svg viewBox="0 0 520 360" role="img" aria-label="Жер, жерсерік орбитасы және зымыран">
+      <defs><radialGradient id="eg" cx=".35" cy=".35"><stop offset="0" stop-color="#6cc1ff"/><stop offset="1" stop-color="#123a96"/></radialGradient></defs>
+      <g fill="#fff"><circle cx="40" cy="40" r="2"/><circle cx="480" cy="60" r="2.5"/><circle cx="420" cy="300" r="2"/><circle cx="90" cy="300" r="1.8"/><circle cx="300" cy="24" r="2"/><circle cx="500" cy="200" r="1.6"/><circle cx="20" cy="180" r="1.6"/><circle cx="150" cy="120" r="1.4"/></g>
+      <ellipse cx="250" cy="190" rx="230" ry="120" fill="none" stroke="#ffd23f" stroke-width="4" stroke-dasharray="10 9"/>
+      <ellipse cx="250" cy="190" rx="160" ry="82" fill="none" stroke="#6f9bff" stroke-width="3"/>
+      <circle cx="250" cy="190" r="92" fill="url(#eg)" stroke="#111" stroke-width="4"/>
+      <path d="M205 150q30-20 50 0t30 30q-20 26-48 10t-32-40zM270 230q22-6 36 10-8 18-30 14z" fill="#4caf50" stroke="#111" stroke-width="2"/>
+      <g transform="translate(398 128) rotate(52)"><path d="M0-34q14 14 14 40H-14q0-26 14-40z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M-14 6l-10 16h10zM14 6l10 16h-10z" fill="#d62839" stroke="#111" stroke-width="2.5"/><circle cy="-8" r="5" fill="#6f9bff" stroke="#111" stroke-width="2"/><path d="M-8 8q8 26 16 0" fill="#ffd23f"/></g>
+      <g transform="translate(110 104)"><rect x="-14" y="-9" width="28" height="18" fill="#cbd5e1" stroke="#111" stroke-width="2.5"/><rect x="-46" y="-6" width="28" height="12" fill="#1d4ed8" stroke="#111" stroke-width="2"/><rect x="18" y="-6" width="28" height="12" fill="#1d4ed8" stroke="#111" stroke-width="2"/></g>
+      <text x="250" y="346" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="20" fill="#ffd23f">ϑ₁ = 7,9 км/с · ϑ₂ = 11,2 км/с</text>
+    </svg>
+  </div>
+  <div class="wrap stats" id="stats"></div>
+</section>
+
+<style>
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.kgrid .panel{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.kgrid p{margin:0}
+.kgrid svg{width:100%;height:auto;display:block;max-height:240px}
+.fl{display:grid;gap:8px}
+.fl div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border:2px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--bg)}
+.fl span{color:var(--mut);font-size:15px}
+.tip{background:var(--yel);color:#111;border:2px solid var(--line);border-radius:8px;padding:10px 14px;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--yel);color:#111;font-weight:800}
+td.num{text-align:right;white-space:nowrap}
+@media(max-width:860px){.kgrid{grid-template-columns:1fr}}
+</style>
+<section class="band dots" id="konspekt"><div class="wrap">
+  <h2>Конспект</h2>
+  <p class="lead">Үш тақырыптың негізгі ұғымдары, формулалары, сызбалары және жиі кездесетін қателер. Есеп шығармас бұрын осы бетті қайталап ал.</p>
+  <div class="kgrid">
+    <article class="panel"><span class="chip">1-тақырып</span><h3>Бүкіләлемдік тартылыс заңы</h3>
+      <p>Кез келген екі дене бір-біріне массаларының көбейтіндісіне тура пропорционал, ал ара қашықтығының квадратына кері пропорционал күшпен тартылады (И. Ньютон, 1687). Бұл заң материалдық нүктелер мен шарлар үшін орындалады: R — центрлерінің арақашықтығы.</p>
+      <svg viewBox="0 0 420 150" aria-label="Екі дененің өзара тартылысы"><circle cx="90" cy="75" r="40" fill="#1d4ed8" stroke="#111" stroke-width="3"/><circle cx="330" cy="75" r="26" fill="#d62839" stroke="#111" stroke-width="3"/><text x="90" y="81" text-anchor="middle" font-weight="800" font-size="18" fill="#fff" font-family="Nunito">m₁</text><text x="330" y="81" text-anchor="middle" font-weight="800" font-size="16" fill="#fff" font-family="Nunito">m₂</text><path d="M134 75h70" stroke="#d62839" stroke-width="5"/><path d="M214 75l-14-8v16z" fill="#d62839"/><path d="M300 75h-70" stroke="#1d4ed8" stroke-width="5"/><path d="M216 75l14-8v16z" fill="#1d4ed8"/><path d="M90 128H330" stroke="var(--ink)" stroke-width="2"/><text x="210" y="146" text-anchor="middle" font-weight="800" font-size="16" fill="var(--ink)" font-family="Nunito">R</text><text x="170" y="62" font-weight="800" font-size="15" fill="#d62839" font-family="Nunito">F</text><text x="244" y="62" font-weight="800" font-size="15" fill="#1d4ed8" font-family="Nunito">−F</text></svg>
+      <div class="fl"><div><span class="f">F = G·m₁m₂ / R²</span><span>тартылыс күші</span></div><div><span class="f">G = 6,67·10⁻¹¹ Н·м²/кг²</span><span>гравитациялық тұрақты</span></div><div><span class="f">F = G·Mm / (R + h)²</span><span>h биіктіктегі дене</span></div></div>
+      <div class="tip">R 2 есе артса, күш 4 есе кемиді. R 3 есе артса, 9 есе кемиді.</div></article>
+    <article class="panel"><span class="chip">1-тақырып</span><h3>Еркін түсу үдеуі</h3>
+      <p>Ауырлық күші — Жердің денеге әсер ететін тартылыс күші: mg = GMm/R². Сондықтан g дененің массасына тәуелді емес, тек планетаның массасы мен радиусына және биіктікке тәуелді. Биіктікке көтерілген сайын g кемиді.</p>
+      <svg viewBox="0 0 420 190" aria-label="g-нің биіктікке тәуелділігі"><path d="M50 160H400M50 160V14" stroke="var(--ink)" stroke-width="2.5"/><polyline fill="none" stroke="#d62839" stroke-width="4" points="50,30 90,52 130,72 170,88 210,101 250,112 290,121 330,128 370,134 400,138"/><text x="58" y="26" font-size="14" font-weight="800" fill="var(--ink)" font-family="Nunito">g</text><text x="396" y="180" text-anchor="end" font-size="14" font-weight="800" fill="var(--ink)" font-family="Nunito">h</text><text x="200" y="74" font-size="16" font-weight="800" fill="#d62839" font-family="Nunito">g = GM/(R+h)²</text><text x="56" y="44" font-size="13" font-weight="800" fill="var(--mut)" font-family="Nunito">9,8 м/с²</text></svg>
+      <div class="fl"><div><span class="f">g = G·M / R²</span><span>бет маңында</span></div><div><span class="f">g<sub>h</sub> = G·M / (R + h)²</span><span>h биіктікте</span></div><div><span class="f">M = gR² / G</span><span>планетаның массасы</span></div></div>
+      <div class="tip">h = R биіктікте g 4 есе кемиді: (R/2R)² = 1/4.</div></article>
+    <article class="panel"><span class="chip">2-тақырып</span><h3>Ғарыштық жылдамдықтар</h3>
+      <p><b>Бірінші ғарыштық жылдамдық</b> — дене планетаның маңында шеңбер орбита бойымен жерсерік болып айналуы үшін қажетті ең кіші жылдамдық. Мұнда тартылыс күші центрге тартқыш үдеу береді: mϑ²/R = GMm/R². <b>Екінші ғарыштық жылдамдық</b> — дененің планетаның тартылысынан мүлдем шығып кетуіне қажет жылдамдық. <b>Үшінші ғарыштық жылдамдық</b> (≈ 16,7 км/с) — Күн жүйесінен шығу жылдамдығы.</p>
+      <svg viewBox="0 0 420 200" aria-label="Ньютонның зеңбірегі: үш траектория"><circle cx="140" cy="110" r="60" fill="#1d4ed8" stroke="#111" stroke-width="3"/><path d="M140 50q40 6 60 40" fill="none" stroke="#9aa3ad" stroke-width="3" stroke-dasharray="6 5"/><circle cx="140" cy="110" r="78" fill="none" stroke="#178a4c" stroke-width="3"/><ellipse cx="198" cy="110" rx="136" ry="88" fill="none" stroke="#f59e0b" stroke-width="3"/><path d="M140 32Q330 26 410 120" fill="none" stroke="#d62839" stroke-width="3"/><text x="14" y="24" font-size="13" font-weight="800" fill="#178a4c" font-family="Nunito">ϑ = ϑ₁ шеңбер</text><text x="14" y="190" font-size="13" font-weight="800" fill="#f59e0b" font-family="Nunito">ϑ₁ &lt; ϑ &lt; ϑ₂ эллипс</text><text x="300" y="24" font-size="13" font-weight="800" fill="#d62839" font-family="Nunito">ϑ ≥ ϑ₂ кетеді</text></svg>
+      <div class="fl"><div><span class="f">ϑ₁ = √(gR) = √(GM/R)</span><span>Жер үшін ≈ 7,9 км/с</span></div><div><span class="f">ϑ = √(GM/(R + h))</span><span>h биіктіктегі жерсерік</span></div><div><span class="f">ϑ₂ = √2 · ϑ₁</span><span>Жер үшін ≈ 11,2 км/с</span></div><div><span class="f">T = 2π(R + h) / ϑ</span><span>айналу периоды</span></div></div>
+      <div class="tip">Орбита биіктеген сайын жерсеріктің жылдамдығы кемиді, ал периоды артады.</div></article>
+    <article class="panel"><span class="chip">3-тақырып</span><h3>Үдеумен қозғалатын дененің салмағы</h3>
+      <p><b>Салмақ</b> — дененің тірекке немесе аспаға әсер ететін күші. Ол тірекке түседі, ал ауырлық күші денеге түседі. Тірек үдеумен қозғалса, салмақ ауырлық күшінен өзгеше болады. Еркін түскен денеде салмақ нөлге тең: бұл <b>салмақсыздық</b>. Салмақтың ауырлық күшіне қатынасы <b>асқын жүктеме</b> (k) деп аталады.</p>
+      <div class="scroll"><table><thead><tr><th>Қозғалыс</th><th>Салмақ</th></tr></thead><tbody>
+        <tr><td>Тыныштық немесе бірқалыпты қозғалыс</td><td class="f">P = mg</td></tr>
+        <tr><td>Үдеу жоғары бағытталған</td><td class="f">P = m(g + a)</td></tr>
+        <tr><td>Үдеу төмен бағытталған</td><td class="f">P = m(g − a)</td></tr>
+        <tr><td>Еркін түсу (a = g)</td><td class="f">P = 0</td></tr>
+        <tr><td>Дөңес көпірдің ортасы</td><td class="f">P = m(g − ϑ²/R)</td></tr>
+        <tr><td>Ойыс жолдың, тұзақтың төменгі нүктесі</td><td class="f">P = m(g + ϑ²/R)</td></tr></tbody></table></div>
+      <div class="fl"><div><span class="f">k = P / mg = 1 + a/g</span><span>асқын жүктеме</span></div></div>
+      <div class="tip">Үдеудің бағыты маңызды, жылдамдықтың бағыты емес! Жоғары көтеріліп бара жатып тежелген лифтте үдеу төмен бағытталған.</div></article>
+  </div>
+  <div class="kgrid">
+    <article class="panel"><h3>Тұрақтылар мен деректер</h3><div class="scroll"><table><tbody>
+      <tr><td>Гравитациялық тұрақты G</td><td class="num">6,67·10⁻¹¹ Н·м²/кг²</td></tr><tr><td>Жердің массасы M</td><td class="num">6·10²⁴ кг</td></tr><tr><td>Жердің радиусы R</td><td class="num">6400 км</td></tr>
+      <tr><td>Еркін түсу үдеуі g</td><td class="num">9,8 ≈ 10 м/с²</td></tr><tr><td>Айдың массасы</td><td class="num">7,35·10²² кг</td></tr><tr><td>Айдың радиусы</td><td class="num">1740 км</td></tr><tr><td>Жер мен Ай арасы</td><td class="num">3,84·10⁸ м</td></tr></tbody></table></div></article>
+    <article class="panel"><h3>Жиі кездесетін қателер</h3><ol style="margin:0;padding-left:1.3em">
+      <li>Биіктіктегі есепте R + h орнына тек h алу.</li><li>Километрді метрге айналдыруды ұмыту: 6400 км = 6,4·10⁶ м.</li><li>Салмақ пен массаны шатастыру: таразы «кг» көрсетсе де, ол салмақты өлшейді.</li>
+      <li>Лифтте жылдамдықтың бағытына қарау: маңыздысы — үдеудің бағыты.</li><li>Ғарышкер орбитада «салмақсыз», бірақ оған ауырлық күші әсер етеді: ол үнемі еркін түсіп жүр.</li></ol></article>
+  </div>
+</div></section>
+
+<style>
+.plist{display:grid;gap:20px;margin-top:22px}
+.prob{padding:18px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
+.prob .n{width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;border:3px solid #111;display:grid;place-items:center;font:900 18px Unbounded,sans-serif}
+.prob.done .n{background:var(--grn)}
+.prob .body{display:flex;flex-direction:column;gap:10px}
+.prob p{margin:0}
+.part{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.part label{font-weight:800;width:100%;font-size:15px}
+.part input,.part select{width:9.5em;min-height:44px;padding:8px 12px;border:3px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.part select{width:auto;min-width:14em}
+.unit{font-weight:800}
+.mk{font-weight:900;font-size:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.filters .btn{background:var(--paper);color:var(--ink)}.filters .btn[aria-pressed=true]{background:var(--blu);color:#fff}
+@media(max-width:600px){.prob{grid-template-columns:1fr}.prob .n{width:40px;height:40px;font-size:15px}}
+</style>
+<section class="band" id="esep"><div class="wrap">
+  <h2>20 есеп</h2>
+  <p class="lead">Есептер үш деңгейде: A (базалық) — 3 ұпай, B (орта) — 4 ұпай, C (жоғары) — 5 ұпай. Кеңес ашсаң, 1 ұпай кемиді. Шешімді жауаптан бұрын ашсаң, ұпай берілмейді. Үтірмен немесе нүктемен жаза бер: 7,9 не 7.9.</p>
+  <div class="filters" role="group" aria-label="Тақырып бойынша сүзгі"><button class="btn s" data-pf="" aria-pressed="true">Барлығы</button><button class="btn s" data-pf="bet" aria-pressed="false">Тартылыс заңы</button><button class="btn s" data-pf="kos" aria-pressed="false">Ғарыштық жылдамдықтар</button><button class="btn s" data-pf="sal" aria-pressed="false">Салмақ</button></div>
+  <div class="plist" id="plist"></div>
+</div></section>
+
+<style>
+#test{background:var(--tint);border-block:3px solid var(--line)}
+.tlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.tq{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tq h4{font:800 16px/1.35 Nunito,sans-serif;letter-spacing:0}
+.tq h4 b{font-family:Unbounded,sans-serif;color:var(--red);margin-right:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:2px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--blu);flex:none}
+.opt.ok{background:#c9f2d7;color:#111;border-color:#178a4c}.opt.no{background:#ffc2c8;color:#111;border-color:#d62839}
+.tq .ex{font-size:15px;color:var(--mut);margin:0}
+.tbar{position:sticky;bottom:12px;z-index:10;margin-top:22px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+@media(max-width:760px){.tlist{grid-template-columns:1fr}}
+</style>
+<section class="band dots" id="test"><div class="wrap">
+  <h2>20 тест</h2>
+  <p class="lead">Әр сұрақтың бір дұрыс жауабы бар. Барлығын белгілеп, «Тестті тексеру» батырмасын бас. Әр дұрыс жауап — 1 ұпай. Рейтингке ең жақсы нәтижең жазылады.</p>
+  <div class="tlist" id="tlist"></div>
+  <div class="tbar panel"><b id="tprog">Белгіленді: 0 / 20</b><div class="rowb"><button class="btn r" id="tcheck" type="button">Тестті тексеру</button><button class="btn g" id="treset" type="button">Қайта тапсыру</button></div><p class="fb" id="tres" style="width:100%"></p></div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:18px 0 14px}
+.tab{flex:none;min-height:44px;padding:8px 16px;border:3px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:800;cursor:pointer}
+.tab[aria-selected=true]{background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--line)}
+.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);overflow:hidden}
+.stage{position:relative;min-height:460px;border-right:3px solid var(--line);background:#0e1640}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.ctrl p{margin:0;color:var(--mut);font-size:16px}
+.rng label{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:15px}
+.rng output{color:var(--blu);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--red);height:30px}
+.ctrl select{width:100%;min-height:44px;border:3px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg);color:var(--ink)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.read div{border:2px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--paper);font-size:14px}
+.read b{display:block;font:800 17px Unbounded,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res{font-weight:800;border-radius:8px;padding:10px 14px;background:var(--yel);color:#111;border:2px solid var(--line)}
+@media(max-width:860px){.lab{grid-template-columns:1fr}.stage{border-right:0;border-bottom:3px solid var(--line);min-height:360px}}
+</style>
+<section class="band" id="sim"><div class="wrap">
+  <h2>3 симуляция</h2>
+  <p class="lead">Шамаларды өзгертіп, заңдылықты өз көзіңмен көр. Есептің жауабын симуляцияда тексеруге болады.</p>
+  <div class="tabs" role="tablist" id="simtabs"><button class="tab" role="tab" data-s="grav" type="button">Тартылыс күші</button><button class="tab" role="tab" data-s="cannon" type="button">Ньютонның зеңбірегі</button><button class="tab" role="tab" data-s="lift" type="button">Лифттегі салмақ</button></div>
+  <div id="simbox"></div>
+</div></section>
+
+<style>
+#fs{background:#0e1640;color:#fff;border-block:3px solid var(--line)}
+#fs .lead{color:#dfe5ff}
+#fs h2{color:var(--yel)}
+.fslist{display:grid;gap:22px;margin-top:22px}
+.fsc{padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;color:var(--ink)}
+.fsc .ctx{display:flex;flex-direction:column;gap:10px}
+.fsc p{margin:0}
+.fsc .qs{display:flex;flex-direction:column;gap:14px}
+@media(max-width:860px){.fsc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="fs"><div class="wrap">
+  <h2>Функционалдық сауаттылық</h2>
+  <p class="lead">Өмірлік жағдаяттар: мәтінді, кестені оқып, физиканы шынайы мәселеге қолдан. Әр сұрақ — 2 ұпай.</p>
+  <div class="fslist" id="fslist"></div>
+</div></section>
+
+<style>
+.me-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;margin-top:22px}
+.me-grid .panel{padding:20px 22px}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.big div{border:2px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);font-size:14px;font-weight:700}
+.big b{display:block;font:900 24px Unbounded,sans-serif;color:var(--red)}
+.meter{height:18px;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+.meter i{display:block;height:100%;background:var(--grn)}
+@media(max-width:860px){.me-grid{grid-template-columns:1fr}}
+dialog{border:3px solid var(--line);border-radius:12px;padding:0;max-width:min(94vw,520px);width:100%;background:var(--paper);color:var(--ink);box-shadow:8px 8px 0 var(--line)}
+dialog::backdrop{background:rgba(8,10,30,.72)}
+.dlg{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.dlg input,.dlg select{width:100%;min-height:46px;padding:8px 12px;border:3px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.dlg label{font-weight:800;font-size:15px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;background:var(--grn);color:#fff;font-weight:900;padding:12px 22px;border:3px solid #111;border-radius:999px;box-shadow:4px 4px 0 #111;font-size:18px}
+footer{padding:26px max(5vw,16px);border-top:3px solid var(--line);font-size:15px;color:var(--mut)}
+footer b{font-family:Unbounded,sans-serif;color:var(--ink)}
+</style>
+<section class="band dots" id="reyting"><div class="wrap">
+  <h2>Менің нәтижем және рейтинг</h2>
+  <p class="lead">Нәтижелер ортақ серверге сақталады. Кез келген телефоннан не компьютерден аты-жөніңмен және PIN-іңмен кіріп, сыныптастарыңның деңгейін көресің.</p>
+  <div class="me-grid"><div class="panel" id="mebox"></div><div class="panel"><h3>Оқушылар рейтингі</h3><div class="scroll" style="margin-top:12px" id="board"></div></div></div>
+</div></section>
+
+<dialog id="auth"><div class="dlg" id="authbox"></div></dialog>
+<div class="toast" id="toast" hidden></div>
+<footer><b>PHYSICS COMICS · 9 сынып</b> · БЖБ дайындық: Бүкіләлемдік тартылыс заңы, ғарыштық жылдамдықтар, салмақ. Есептерде G = 6,67·10⁻¹¹ Н·м²/кг², M = 6·10²⁴ кг, R = 6400 км.</footer>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const f = (n, d = 2) => { if (!isFinite(n)) return '∞'; let s = (Math.round(n * 10 ** d) / 10 ** d).toFixed(d); if (d > 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); if (s === '-0') s = '0'; const [a, b] = s.split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (b ? ',' + b : ''); };
+const sup = s => s.replace(/[-0-9]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+const sci = (x, d = 2) => { if (!x) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); if (e >= -2 && e <= 4) return f(x, d); return `${f(x / 10 ** e, d)}·10${sup(String(e))}`; };
+const G = 6.67e-11, ME = 6e24, RE = 6.4e6, GM = G * ME;
+
+/* ================= DATA ================= */
+const SEC = { bet: 'Тартылыс заңы', kos: 'Ғарыштық жылдамдықтар', sal: 'Салмақ' };
+const PTS = { A: 3, B: 4, C: 5 };
+const PROB = [
+{ sec: 'bet', lv: 'A', t: 'Массасы әрқайсысы 50 000 т екі кеме бір-бірінен 1 км қашықтықта тұр. Олардың өзара тартылыс күші қандай?', parts: [{ q: 'Тартылыс күші F', ans: .167, unit: 'Н', tol: .04 }], hint: 'Тоннаны килограмға (50 000 т = 5·10⁷ кг), километрді метрге айналдыр.', sol: ['F = G·m₁m₂/R²', 'F = 6,67·10⁻¹¹ · 5·10⁷ · 5·10⁷ / (10³)²', '<b>F ≈ 0,17 Н</b> — өте аз, сондықтан кемелер бір-біріне жақындамайды'] },
+{ sec: 'bet', lv: 'B', t: 'Жер мен Айдың өзара тартылыс күшін есептеңдер. Жердің массасы 6·10²⁴ кг, Айдың массасы 7,35·10²² кг, олардың арақашықтығы 3,84·10⁸ м.', parts: [{ q: 'Тартылыс күші F', ans: 2.0, sc: 20, unit: '·10²⁰ Н', tol: .03 }], hint: 'Дәрежелерді бөлек есепте: 10⁻¹¹ · 10²⁴ · 10²² / 10¹⁶.', sol: ['F = G·M·m/R²', 'F = 6,67·10⁻¹¹ · 6·10²⁴ · 7,35·10²² / (3,84·10⁸)²', 'F = 2,94·10³⁷ / 1,47·10¹⁷', '<b>F ≈ 2·10²⁰ Н</b>'] },
+{ sec: 'bet', lv: 'A', t: 'Екі дененің арақашықтығын 2 есе арттырып, бір дененің массасын 2 есе арттырды. Тартылыс күші неше есе кемиді?', parts: [{ q: 'Күш неше есе кемиді', ans: 2, unit: 'есе', traps: { 4: 'Массаның өзгерісін де ескер: ол күшті 2 есе арттырады.' } }], hint: 'F ~ m₁m₂/R². Алымы 2 есе, бөлімі 2² = 4 есе артады.', sol: ['F₂/F₁ = 2 / 2²', 'F₂/F₁ = 1/2', '<b>Күш 2 есе кемиді</b>'] },
+{ sec: 'bet', lv: 'B', t: 'Айдың бетіндегі еркін түсу үдеуін есептеңдер. Айдың массасы 7,35·10²² кг, радиусы 1740 км.', parts: [{ q: 'g Айда', ans: 1.62, unit: 'м/с²', tol: .02 }], hint: 'g = GM/R². Радиусты метрге айналдыр: 1,74·10⁶ м.', sol: ['g = GM/R²', 'g = 6,67·10⁻¹¹ · 7,35·10²² / (1,74·10⁶)²', '<b>g ≈ 1,62 м/с²</b> — Жердегіден шамамен 6 есе аз'] },
+{ sec: 'bet', lv: 'B', t: 'Жер бетінен қандай биіктікте еркін түсу үдеуі Жер бетіндегіден 4 есе аз болады? Жердің радиусы 6400 км.', parts: [{ q: 'Биіктік h', ans: 6400, unit: 'км', traps: { 12800: '12 800 км — бұл Жердің центрінен арақашықтық (2R). Беттен биіктік сұралады.', 3200: 'g ~ 1/(R+h)², 1/(R+h) емес.' } }], hint: 'g/g_h = ((R + h)/R)² = 4, демек (R + h)/R = 2.', sol: ['g/g_h = (R + h)²/R² = 4', '(R + h)/R = 2 ⇒ R + h = 2R', '<b>h = R = 6400 км</b>'] },
+{ sec: 'bet', lv: 'B', t: 'Жер бетінен 600 км биіктікте ұшып жүрген ғарыш станциясы үшін еркін түсу үдеуі қандай? (G = 6,67·10⁻¹¹ Н·м²/кг², M = 6·10²⁴ кг, R = 6400 км)', parts: [{ q: 'g биіктікте', ans: 8.17, unit: 'м/с²', tol: .02, traps: { 1111: 'h-тың орнына R + h алу керек.' } }], hint: 'g = GM/(R + h)², мұнда R + h = 7000 км = 7·10⁶ м.', sol: ['R + h = 6400 + 600 = 7000 км = 7·10⁶ м', 'g = 6,67·10⁻¹¹ · 6·10²⁴ / (7·10⁶)²', '<b>g ≈ 8,2 м/с²</b>: станцияда да ауырлық күші бар!'] },
+{ sec: 'bet', lv: 'B', t: 'Жер бетінде g = 9,8 м/с², Жердің радиусы 6400 км. Жердің массасын есептеңдер.', parts: [{ q: 'Жердің массасы M', ans: 6.02, sc: 24, unit: '·10²⁴ кг', tol: .02 }], hint: 'mg = GMm/R² теңдігінен M = gR²/G.', sol: ['M = gR²/G', 'M = 9,8 · (6,4·10⁶)² / 6,67·10⁻¹¹', '<b>M ≈ 6·10²⁴ кг</b>'] },
+{ sec: 'bet', lv: 'B', t: 'Планетаның массасы Жердің массасынан 2 есе, ал радиусы Жердің радиусынан 2 есе үлкен. Осы планетаның бетіндегі еркін түсу үдеуі қандай? (g<sub>Жер</sub> = 10 м/с²)', parts: [{ q: 'g планетада', ans: 5, unit: 'м/с²', traps: { 10: 'Радиус квадратпен кіреді: 2/2² = 1/2.', 20: 'Масса артса g артады, ал радиус артса g кемиді.' } }], hint: 'g ~ M/R². Массаның және радиустың әсерін бірге ескер.', sol: ['g_п/g_Ж = (M_п/M_Ж)·(R_Ж/R_п)²', 'g_п/g_Ж = 2 · (1/2)² = 1/2', '<b>g_п = 5 м/с²</b>'] },
+{ sec: 'kos', lv: 'A', t: 'Жер үшін бірінші ғарыштық жылдамдықты есептеңдер. g = 10 м/с², R = 6400 км.', parts: [{ q: 'ϑ₁', ans: 8, unit: 'км/с', alt: [8000], traps: { 64000: 'Түбірден шығаруды ұмыттың: ϑ₁ = √(gR).' } }], hint: 'ϑ₁ = √(gR). Радиусты метрмен ал.', sol: ['ϑ₁ = √(gR) = √(10 · 6,4·10⁶)', 'ϑ₁ = √(6,4·10⁷) = 8000 м/с', '<b>ϑ₁ ≈ 8 км/с</b> (дәлірек 7,9 км/с)'] },
+{ sec: 'kos', lv: 'B', t: 'Ай үшін бірінші ғарыштық жылдамдықты есептеңдер. Айдағы еркін түсу үдеуі 1,62 м/с², радиусы 1740 км.', parts: [{ q: 'ϑ₁ Айда', ans: 1.68, unit: 'км/с', tol: .02, alt: [1680] }], hint: 'ϑ₁ = √(gR), R = 1,74·10⁶ м.', sol: ['ϑ₁ = √(1,62 · 1,74·10⁶)', 'ϑ₁ = √(2,82·10⁶) ≈ 1680 м/с', '<b>ϑ₁ ≈ 1,7 км/с</b>'] },
+{ sec: 'kos', lv: 'B', t: 'Жасанды жерсерік Жер бетінен 1600 км биіктікте шеңбер орбита бойымен айналады. Оның жылдамдығы қандай? (G = 6,67·10⁻¹¹, M = 6·10²⁴ кг, R = 6400 км)', parts: [{ q: 'Жерсеріктің жылдамдығы', ans: 7.07, unit: 'км/с', tol: .02, alt: [7070] }], hint: 'ϑ = √(GM/(R + h)), R + h = 8000 км = 8·10⁶ м.', sol: ['ϑ = √(GM/(R + h))', 'ϑ = √(6,67·10⁻¹¹ · 6·10²⁴ / 8·10⁶) = √(5·10⁷)', '<b>ϑ ≈ 7,07 км/с</b>'] },
+{ sec: 'kos', lv: 'C', t: 'Алдыңғы есептегі жерсеріктің (h = 1600 км) айналу периодын минутпен есептеңдер.', parts: [{ q: 'Айналу периоды T', ans: 118.4, unit: 'мин', tol: .02 }], hint: 'T = 2π(R + h)/ϑ. Секундты минутқа айналдыр.', sol: ['T = 2π(R + h)/ϑ', 'T = 2 · 3,14 · 8·10⁶ / 7073 ≈ 7107 с', '<b>T ≈ 118 мин</b> (шамамен 2 сағат)'] },
+{ sec: 'kos', lv: 'A', t: 'Жер үшін бірінші ғарыштық жылдамдық 7,9 км/с. Екінші ғарыштық жылдамдықты есептеңдер.', parts: [{ q: 'ϑ₂', ans: 11.2, unit: 'км/с', tol: .01, traps: { 15.8: 'Екі есе емес, √2 есе артық: ϑ₂ = √2 · ϑ₁.' } }], hint: 'ϑ₂ = √2 · ϑ₁ ≈ 1,41 · ϑ₁.', sol: ['ϑ₂ = √2 · ϑ₁', 'ϑ₂ = 1,414 · 7,9', '<b>ϑ₂ ≈ 11,2 км/с</b>'] },
+{ sec: 'kos', lv: 'C', t: 'Геостационар жерсерік экватордың бір нүктесінің үстінде «қозғалмай» тұрады: оның айналу периоды 24 сағ. Ол Жер бетінен қандай биіктікте ұшады? Жауапты мың км-мен жаз. (G = 6,67·10⁻¹¹, M = 6·10²⁴ кг, R = 6400 км)', parts: [{ q: 'Биіктік h', ans: 35.9, unit: 'мың км', tol: .02, traps: { 42.3: '42,3 мың км — орбитаның радиусы. Жердің радиусын шегер.' } }], hint: 'GMm/r² = m·4π²r/T² ⇒ r³ = GMT²/(4π²). Сосын h = r − R.', sol: ['r³ = GMT²/(4π²)', 'r³ = 4·10¹⁴ · (86 400)² / 39,5 ≈ 7,57·10²²', 'r ≈ 4,23·10⁷ м = 42 300 км', '<b>h = 42 300 − 6400 ≈ 35 900 км</b>'] },
+{ sec: 'sal', lv: 'A', t: 'Массасы 60 кг оқушы лифтте тұр. Лифт жоғары қарай 2 м/с² үдеумен көтеріледі. Оқушының салмағы қандай? (g = 10 м/с²)', parts: [{ q: 'Салмақ P', ans: 720, unit: 'Н', traps: { 480: 'Үдеу жоғары бағытталса, салмақ артады: P = m(g + a).', 600: 'Бұл тыныштықтағы салмақ. Үдеуді ескер.' } }], hint: 'Үдеу жоғары бағытталған: P = m(g + a).', sol: ['P = m(g + a)', 'P = 60 · (10 + 2)', '<b>P = 720 Н</b>'] },
+{ sec: 'sal', lv: 'A', t: 'Сол 60 кг оқушы енді төмен қарай 3 м/с² үдеумен қозғалып бара жатқан лифтте тұр. Оның салмағы қандай?', parts: [{ q: 'Салмақ P', ans: 420, unit: 'Н', traps: { 780: 'Үдеу төмен бағытталса, салмақ кемиді: P = m(g − a).' } }], hint: 'Үдеу төмен бағытталған: P = m(g − a).', sol: ['P = m(g − a)', 'P = 60 · (10 − 3)', '<b>P = 420 Н</b>'] },
+{ sec: 'sal', lv: 'A', t: 'Зымыран ұшу кезінде 40 м/с² үдеумен тік жоғары көтеріледі. Ғарышкердің асқын жүктемесі қандай? (g = 10 м/с²)', parts: [{ q: 'Асқын жүктеме k', ans: 5, unit: '', traps: { 4: 'k = 1 + a/g. Бірді қосуды ұмытпа.' } }], hint: 'k = 1 + a/g.', sol: ['k = 1 + a/g', 'k = 1 + 40/10', '<b>k = 5</b>: ғарышкердің салмағы ауырлық күшінен 5 есе артық'] },
+{ sec: 'sal', lv: 'B', t: 'Тыныштықта тұрған лифттегі таразы 600 Н көрсетеді. Лифт қозғалғанда таразы 480 Н көрсетті. Лифттің үдеуі қандай және ол қай бағытқа бағытталған? (g = 10 м/с²)', parts: [{ q: 'Үдеу a', ans: 2, unit: 'м/с²' }, { q: 'Үдеудің бағыты', choices: ['Төмен', 'Жоғары', 'Үдеу жоқ'], ans: 'Төмен' }], hint: 'Алдымен массаны тап: m = 600/10. Салмақ азайды — демек үдеу төмен бағытталған.', sol: ['m = 600/10 = 60 кг', '480 = 60(10 − a)', '<b>a = 2 м/с², төмен</b>. Лифт төмен үдемелі қозғалады немесе жоғары тежеліп келеді'] },
+{ sec: 'sal', lv: 'B', t: 'Массасы 1 т автокөлік қисықтық радиусы 40 м дөңес көпірдің ортасынан 36 км/сағ жылдамдықпен өтті. Автокөліктің көпірге түсіретін салмағы қандай? Қандай жылдамдықта автокөлік салмақсыз болады? (g = 10 м/с²)', parts: [{ q: 'Салмақ P', ans: 7500, unit: 'Н', traps: { 12500: 'Дөңес көпірде центрге тартқыш үдеу төмен бағытталған: P = m(g − ϑ²/R).' } }, { q: 'Салмақсыздық жылдамдығы', ans: 72, unit: 'км/сағ', alt: [], traps: { 20: '20 м/с — дұрыс, бірақ км/сағ-пен жаз: 72 км/сағ.' } }], hint: '36 км/сағ = 10 м/с. P = m(g − ϑ²/R). Салмақсыздықта P = 0, демек ϑ = √(gR).', sol: ['ϑ = 36 км/сағ = 10 м/с, a = ϑ²/R = 100/40 = 2,5 м/с²', 'P = 1000 · (10 − 2,5) = <b>7500 Н</b>', 'P = 0: ϑ = √(gR) = √(10 · 40) = 20 м/с', '<b>ϑ = 72 км/сағ</b>'] },
+{ sec: 'sal', lv: 'C', t: 'Ұшқыш радиусы 400 м тік «өлі тұзақтың» төменгі нүктесінен 360 км/сағ жылдамдықпен өтеді. Ұшқыштың асқын жүктемесі қандай? (g = 10 м/с²)', parts: [{ q: 'Асқын жүктеме k', ans: 3.5, unit: '', tol: .01, traps: { 1.5: 'Төменгі нүктеде центрге тартқыш үдеу жоғары бағытталған: k = 1 + a/g.', 2.5: 'k = 1 + a/g: бірді қос.' } }], hint: '360 км/сағ = 100 м/с. Центрге тартқыш үдеу a = ϑ²/R жоғары бағытталған.', sol: ['ϑ = 100 м/с, a = ϑ²/R = 10 000/400 = 25 м/с²', 'k = 1 + a/g = 1 + 25/10', '<b>k = 3,5</b>'] }
+];
+const TESTS = [
+['Бүкіләлемдік тартылыс заңының формуласы:', ['F = G·m₁m₂/R²', 'F = G·m₁m₂/R', 'F = G·(m₁ + m₂)/R²', 'F = m·a'], 'Күш массалардың көбейтіндісіне тура, арақашықтықтың квадратына кері пропорционал.'],
+['Гравитациялық тұрақтының мәні:', ['6,67·10⁻¹¹ Н·м²/кг²', '9,8 м/с²', '6,67·10¹¹ Н·м²/кг²', '6·10²⁴ кг'], 'G өте кіші, сондықтан күнделікті денелердің тартылысы байқалмайды.'],
+['Екі дененің арақашықтығы 3 есе артса, тартылыс күші:', ['9 есе кемиді', '3 есе кемиді', '9 есе артады', 'өзгермейді'], 'F ~ 1/R², 3² = 9.'],
+['Денелердің біреуінің массасы 2 есе артса, тартылыс күші:', ['2 есе артады', '4 есе артады', '2 есе кемиді', 'өзгермейді'], 'F ~ m₁m₂: масса 2 есе — күш 2 есе.'],
+['Еркін түсу үдеуі неге тәуелді ЕМЕС?', ['құлаған дененің массасына', 'планетаның массасына', 'планетаның радиусына', 'биіктікке'], 'g = GM/(R + h)²: дененің массасы формулада жоқ.'],
+['Жер бетінен биіктеген сайын еркін түсу үдеуі:', ['кемиді', 'артады', 'өзгермейді', 'алдымен артып, сосын кемиді'], 'R + h артады, g = GM/(R + h)² кемиді.'],
+['Жер үшін бірінші ғарыштық жылдамдық шамамен:', ['7,9 км/с', '11,2 км/с', '16,7 км/с', '340 м/с'], 'ϑ₁ = √(gR) ≈ 7,9 км/с.'],
+['Жер үшін екінші ғарыштық жылдамдық шамамен:', ['11,2 км/с', '7,9 км/с', '16,7 км/с', '3 км/с'], 'ϑ₂ = √2 · ϑ₁ ≈ 11,2 км/с.'],
+['Үшінші ғарыштық жылдамдыққа жеткен дене:', ['Күн жүйесінен шығып кетеді', 'Жердің жерсерігі болады', 'Айға құлайды', 'Жерге қайтып оралады'], 'ϑ₃ ≈ 16,7 км/с — Күннің тартылысын жеңу жылдамдығы.'],
+['Бірінші ғарыштық жылдамдықтың формуласы:', ['ϑ₁ = √(gR)', 'ϑ₁ = gR', 'ϑ₁ = √(2gR)', 'ϑ₁ = g/R'], 'mϑ²/R = mg ⇒ ϑ = √(gR). √(2gR) — бұл ϑ₂.'],
+['Дене екінші ғарыштық жылдамдықпен ұшырылса:', ['Жердің тартылысынан мүлдем шығып кетеді', 'шеңбер орбита бойымен айналады', 'Жерге құлайды', 'бір орында тұрады'], 'ϑ ≥ ϑ₂ болғанда траектория тұйықталмайды.'],
+['Жерсеріктің орбитасы биіктеген сайын оның жылдамдығы:', ['кемиді', 'артады', 'өзгермейді', '7,9 км/с-қа тең болып қалады'], 'ϑ = √(GM/(R + h)): R + h артса, ϑ кемиді.'],
+['Лифт жоғары қарай үдемелі қозғалса, ондағы адамның салмағы:', ['артады', 'кемиді', 'нөлге тең', 'өзгермейді'], 'P = m(g + a).'],
+['Еркін түсіп келе жатқан денеде:', ['салмақсыздық күйі болады', 'салмақ екі есе артады', 'ауырлық күші жоғалады', 'масса нөлге тең болады'], 'a = g болғанда P = m(g − g) = 0. Ауырлық күші сақталады.'],
+['Салмақ дегеніміз:', ['дененің тірекке немесе аспаға әсер ететін күші', 'дененің массасы', 'Жердің денеге әсер ететін күші', 'дененің инерттілігі'], 'Ауырлық күші денеге, ал салмақ тірекке түсіріледі.'],
+['Бірқалыпты қозғалатын лифттегі адамның салмағы:', ['mg-ге тең', 'mg-ден үлкен', 'mg-ден кіші', 'нөлге тең'], 'a = 0 болса, P = mg.'],
+['Үдеуі a = 2g болғанда асқын жүктеме:', ['3', '2', '1', '0,5'], 'k = 1 + a/g = 1 + 2 = 3.'],
+['Дөңес көпірдің ортасындағы автокөліктің салмағы:', ['mg-ден кіші', 'mg-ден үлкен', 'mg-ге тең', 'әрқашан нөлге тең'], 'Центрге тартқыш үдеу төмен бағытталған: P = m(g − ϑ²/R).'],
+['Геостационар жерсеріктің айналу периоды:', ['24 сағат', '1,5 сағат', '1 ай', '1 жыл'], 'Ол Жермен бірге айналады, сондықтан бір нүктенің үстінде тұрады.'],
+['Айдағы еркін түсу үдеуі шамамен:', ['1,6 м/с²', '9,8 м/с²', '3,7 м/с²', '0 м/с²'], 'g_Ай = GM/R² ≈ 1,62 м/с², Жердегіден 6 есе аз.']
+];
+const FS = [
+{ id: 'f1', t: 'Ғарышкердің ұшуы', ctx: `<p>Ғарышкерлер ұшуға дайындық кезінде центрифугада жаттығады. Дәрігерлердің айтуынша, дайындалған адам қысқа уақыт ішінде <b>k = 8</b> асқын жүктемеге шыдай алады.</p><p>Зымыран ұшқанда алғашқы минуттарда тік жоғары <b>40 м/с²</b> үдеумен көтеріледі. Ғарышкердің массасы скафандрымен бірге <b>75 кг</b>. g = 10 м/с².</p>`,
+  qs: [{ q: 'Ұшу кезіндегі асқын жүктеме k', ans: 5 }, { q: 'Ғарышкердің креслоға түсіретін салмағы', ans: 3750, unit: 'Н' }, { q: 'Бұл ұшу ғарышкер үшін қауіпсіз бе?', choices: ['Иә, k = 5 < 8', 'Жоқ, k > 8', 'Асқын жүктеме массаға тәуелді, анықтау мүмкін емес'], ans: 'Иә, k = 5 < 8' }] },
+{ id: 'f2', t: 'Лифттегі таразы', ctx: `<p>Әлия көпқабатты үйдің лифтіне электронды таразымен кіріп, лифт қозғалғанда таразының көрсеткішін бақылады. Таразы «кг» көрсетеді: ол салмақты g = 10 м/с²-қа бөледі.</p><div class="scroll"><table><thead><tr><th>Кезең</th><th>Уақыты</th><th>Таразы</th></tr></thead><tbody><tr><td>Лифт тұр</td><td>—</td><td class="num">60 кг</td></tr><tr><td>1-кезең</td><td>2 с</td><td class="num">66 кг</td></tr><tr><td>2-кезең</td><td>10 с</td><td class="num">60 кг</td></tr><tr><td>3-кезең</td><td>2 с</td><td class="num">54 кг</td></tr></tbody></table></div>`,
+  qs: [{ q: 'Әлияның массасы', ans: 60, unit: 'кг' }, { q: '1-кезеңдегі лифттің үдеуі', ans: 1, unit: 'м/с²' }, { q: 'Лифт қай бағытта қозғалды?', choices: ['Жоғары', 'Төмен', 'Анықтау мүмкін емес'], ans: 'Жоғары' }] },
+{ id: 'f3', t: 'Байқоңыр: Жер айналуының «сыйлығы»', ctx: `<p>Жер өз осінен айналады, сондықтан экватордағы нүкте шамамен <b>465 м/с</b> жылдамдықпен қозғалады. φ ендігіндегі нүктенің жылдамдығы ϑ = 465 · cos φ. Байқоңыр ғарыш айлағы шамамен <b>46°</b> солтүстік ендікте орналасқан (cos 46° ≈ 0,695).</p><p>Зымыранды Жердің айналу бағытымен ұшырса, бұл жылдамдық оған «тегін» қосылады. Жерсерікке шамамен 7,9 км/с жылдамдық керек.</p>`,
+  qs: [{ q: 'Байқоңырда Жердің айналуынан алынатын жылдамдық', ans: 323, unit: 'м/с', tol: .02 }, { q: 'Ол бірінші ғарыштық жылдамдықтың неше пайызы?', ans: 4.1, unit: '%', tol: .06 }, { q: 'Зымыранды қай бағытқа ұшырған тиімді?', choices: ['Шығысқа', 'Батысқа', 'Солтүстікке', 'Бәрібір'], ans: 'Шығысқа' }] },
+{ id: 'f4', t: 'Айдағы секіру', ctx: `<p>Жерде ғарышкер орнынан <b>0,5 м</b> биіктікке секіреді. Айда еркін түсу үдеуі <b>1,62 м/с²</b>, Жерде <b>9,8 м/с²</b>. Ғарышкердің бастапқы жылдамдығы екі жерде бірдей деп есептеңдер: секіру биіктігі h = ϑ²/(2g).</p><p>Ғарышкердің массасы 80 кг, скафандрдың массасы 100 кг.</p>`,
+  qs: [{ q: 'Айдағы секіру биіктігі', ans: 3.02, unit: 'м', tol: .03 }, { q: 'Ғарышкердің скафандрымен Айдағы салмағы', ans: 291.6, unit: 'Н', tol: .02 }, { q: 'Айда ғарышкердің массасы қалай өзгереді?', choices: ['Өзгермейді', '6 есе кемиді', '6 есе артады', 'Нөлге тең'], ans: 'Өзгермейді' }] },
+{ id: 'f5', t: 'GPS серіктері', ctx: `<p>Телефондағы навигация GPS серіктерінің сигналдарымен жұмыс істейді. GPS серіктері Жер бетінен шамамен <b>20 200 км</b> биіктікте шеңбер орбита бойымен айналады.</p><p>G = 6,67·10⁻¹¹ Н·м²/кг², M = 6·10²⁴ кг, R = 6400 км.</p>`,
+  qs: [{ q: 'Серіктің орбиталық жылдамдығы', ans: 3.88, unit: 'км/с', tol: .02 }, { q: 'Айналу периоды', ans: 12, unit: 'сағ', tol: .03 }, { q: 'Серік бір тәулікте Жерді неше рет айналады?', ans: 2, unit: 'рет' }] }
+];
+const MAX = { p: PROB.reduce((s, p) => s + PTS[p.lv], 0), t: TESTS.length, f: FS.reduce((s, x) => s + x.qs.length * 2, 0) };
+MAX.all = MAX.p + MAX.t + MAX.f;
+
+/* ================= STORE ================= */
+const KEY = 'pc-bzhb9-v1';
+let DB = { users: {}, cur: null };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.users) DB = s; } catch (e) {}
+const GUEST = { name: 'Қонақ', p: {}, t: { best: 0 }, f: {} };
+const API = 'https://script.google.com/macros/s/AKfycbwu3e56YFp7zLysy45YXyvyMbU27HAUY6kVqF2Cs2eBtNx_zI4nmH-8R9w4XaA32Znihg/exec', SITE = 'bzhb9';
+const cloud = { ok: null, rows: null, at: '' };
+const api = body => fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ site: SITE }, body)) }).then(r => r.json());
+let pushT = 0;
+const push = () => { const u = DB.users[DB.cur]; if (!u || !u.pin) return; clearTimeout(pushT); pushT = setTimeout(() => { const s = sc(u); api({ action: 'save', name: u.name, pin: u.pin, score: { all: s.all, p: s.p, t: s.t, f: s.f, n: Object.values(u.p).filter(r => r.solved).length }, data: { p: u.p, t: u.t, f: u.f } }).then(r => { cloud.ok = !!r.ok; loadBoard(); }).catch(() => { cloud.ok = false; renderMe(); }); }, 1200); };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} push(); };
+function loadBoard() { fetch(API + '?site=' + SITE).then(r => r.json()).then(j => { if (j.ok) { cloud.rows = j.board; cloud.ok = true; const d = new Date(); cloud.at = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); renderMe(); } }).catch(() => { cloud.ok = false; renderMe(); }); }
+const U = () => DB.users[DB.cur] || GUEST;
+const logged = () => !!DB.users[DB.cur];
+const today = () => { const d = new Date(); return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const sc = (u = U()) => { const p = Object.values(u.p).reduce((s, r) => s + (r.pts || 0), 0), t = (u.t && u.t.best) || 0, fz = Object.values(u.f).filter(Boolean).length * 2; return { p, t, f: fz, all: p + t + fz }; };
+const level = pc => pc >= 85 ? 'Жоғары деңгей' : pc >= 65 ? 'Орта деңгей' : pc >= 40 ? 'Базалық деңгей' : 'Қайталау керек';
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 2200); }
+function refresh() {
+  const s = sc(); $('#mename').textContent = logged() ? U().name : 'Кіру / Тіркелу'; $('#mepts').textContent = `${s.all} / ${MAX.all}`;
+  const solved = Object.values(U().p).filter(r => r.solved).length;
+  $('#stats').innerHTML = `<a class="panel" href="#konspekt"><b>4</b>конспект бөлімі</a><a class="panel" href="#esep"><b>${solved} / 20</b>шешілген есеп</a><a class="panel" href="#test"><b>${s.t} / 20</b>тесттің үздік нәтижесі</a><a class="panel" href="#sim"><b>3</b>симуляция</a><a class="panel" href="#fs"><b>${s.f / 2} / ${MAX.f / 2}</b>функционалдық сауаттылық</a>`;
+  renderMe();
+}
+
+/* ================= AUTH ================= */
+function auth(msg) {
+  const d = $('#auth');
+  $('#authbox').innerHTML = `<h3>Кіру / Тіркелу</h3>${msg ? `<p class="box" style="margin:0">${msg}</p>` : ''}<p style="margin:0;color:var(--mut);font-size:15px">Бірінші рет кірсең, аккаунт өзі ашылады. Келесі жолы кез келген телефоннан не компьютерден осы аты-жөніңмен және PIN-іңмен кір.</p>
+  <label for="au-name">Аты-жөнің</label><input id="au-name" maxlength="40" autocomplete="off" placeholder="Мысалы, Айгерім Серікқызы"><label for="au-cls">Сынып</label><input id="au-cls" maxlength="8" autocomplete="off" placeholder="9А"><label for="au-pin">4 таңбалы PIN</label><input id="au-pin" inputmode="numeric" maxlength="4" autocomplete="off">
+  <p class="fb no" id="au-err"></p><div class="rowb"><button class="btn r" id="au-go" type="button">Кіру</button><button class="btn g" id="au-x" type="button">Жабу</button></div>`;
+  const err = t => $('#au-err').textContent = t, btn = $('#au-go');
+  $('#au-x').onclick = () => d.close();
+  const finish = (name, cls, pin, data, created, offline) => {
+    const id = 'u:' + name.toLowerCase(), old = DB.users[id];
+    const cand = [data, old && old.pin === pin ? old : null].filter(Boolean).map(x => ({ p: x.p || {}, t: x.t || { best: 0 }, f: x.f || {} }));
+    const u = { name, cls, pin, created: (old && old.created) || today(), p: {}, t: { best: 0 }, f: {} };
+    if (cand.length) Object.assign(u, cand.sort((a, b) => sc(b).all - sc(a).all)[0]);
+    else if (created) { u.p = GUEST.p; u.t = GUEST.t; u.f = GUEST.f; GUEST.p = {}; GUEST.t = { best: 0 }; GUEST.f = {}; }
+    DB.users[id] = u; DB.cur = id; save(); d.close(); renderAll(); loadBoard();
+    toast(offline ? 'Сервер қолжетімсіз: нәтиже әзірге осы құрылғыда' : created ? 'Аккаунт ашылды!' : 'Қош келдің, ' + name + '!');
+  };
+  btn.onclick = () => {
+    const name = $('#au-name').value.trim().replace(/\s+/g, ' '), cls = $('#au-cls').value.trim(), pin = $('#au-pin').value.trim();
+    if (name.length < 2) return err('Аты-жөніңді жаз.'); if (!/^\d{4}$/.test(pin)) return err('PIN 4 саннан тұруы керек.');
+    btn.disabled = true; btn.textContent = 'Күте тұр…'; err('');
+    api({ action: 'login', name, cls, pin }).then(r => {
+      if (!r.ok) { btn.disabled = false; btn.textContent = 'Кіру'; return err(r.err === 'PIN қате' ? 'PIN қате. Бұл есім бұрын тіркелген: өз PIN-іңді жаз. Басқа оқушы болсаң, тегіңді қосып жаз.' : r.err || 'Қате'); }
+      finish(name, r.cls || cls, pin, r.data, r.created, false);
+    }).catch(() => { const old = DB.users['u:' + name.toLowerCase()]; if (old && old.pin !== pin) { btn.disabled = false; btn.textContent = 'Кіру'; return err('PIN қате.'); } finish(name, cls, pin, null, !old, true); });
+  };
+  try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+}
+$('#mebtn').onclick = () => logged() ? location.hash = '#reyting' : auth();
+let warned = false;
+const needLogin = () => { if (!logged() && !warned) { warned = true; auth('Ұпайың сақталуы үшін кір немесе тіркел. Қонақ ретінде жалғастыруға да болады: «Жабу» бас.'); return true; } return false; };
+
+/* ================= ANSWER CHECK ================= */
+const close = (v, a, tol) => Math.abs(v - a) <= Math.max(Math.abs(a) * tol, 1e-9);
+function parse(raw, q) {
+  let s = raw.trim().replace(/\s/g, '').replace(/,/g, '.').replace(/[·×*]10\^?/g, 'e').replace(/10\^/g, '1e'); let v = parseFloat(s);
+  if (q.sc && isFinite(v) && Math.abs(v) >= 10 ** (q.sc - 3)) v = v / 10 ** q.sc; return v;
+}
+function judge(q, el) {
+  const raw = el.value.trim(); if (!raw) return { empty: 1 };
+  if (q.choices) return { ok: raw === q.ans };
+  const v = parse(raw, q), tol = q.tol || .02; if (!isFinite(v)) return { bad: 1 };
+  if (close(v, q.ans, tol) || (q.alt || []).some(a => close(v, a, tol))) return { ok: true };
+  const k = Object.keys(q.traps || {}).find(k => close(v, +k, .015)); return { ok: false, msg: k ? q.traps[k] : '' };
+}
+const partHTML = (id, q, k, done) => `<div class="part"><label for="${id}-${k}">${q.q}</label>${q.choices ? `<select id="${id}-${k}" ${done ? 'disabled' : ''}><option value="">— таңда —</option>${q.choices.map(c => `<option${done && c === q.ans ? ' selected' : ''}>${c}</option>`).join('')}</select>` : `<input id="${id}-${k}" inputmode="decimal" autocomplete="off" ${done ? `value="${f(q.ans, 3)}" disabled` : ''}><span class="unit">${q.unit || ''}</span>`}<span class="mk" id="${id}-${k}m">${done ? '✓' : ''}</span><p class="fb" id="${id}-${k}f" style="width:100%"></p></div>`;
+
+/* ================= PROBLEMS ================= */
+function renderProblems() {
+  const u = U();
+  $('#plist').innerHTML = PROB.map((p, i) => { const r = u.p[i] || {}; return `<article class="prob panel${r.solved ? ' done' : ''}" data-sec="${p.sec}" id="pr${i}"><div class="n">${i + 1}</div><div class="body">
+    <div class="rowb"><span class="chip">${SEC[p.sec]}</span><span class="chip lv${p.lv}">${p.lv} · ${PTS[p.lv]} ұпай</span></div><p>${p.t}</p>
+    <form data-i="${i}" novalidate>${p.parts.map((q, k) => partHTML('p' + i, q, k, (r.parts || {})[k])).join('')}
+    <div class="rowb" style="margin-top:6px"><button class="btn r s" type="submit" ${r.solved ? 'disabled' : ''}>Тексеру</button><button class="btn g s" type="button" data-h="${i}">Кеңес</button><button class="btn b s" type="button" data-sol="${i}" ${r.tries || r.solved ? '' : 'hidden'}>Шешімі мен жауабы${r.solved || r.sol ? '' : ' (ұпайсыз)'}</button></div></form>
+    <p class="fb ${r.solved ? 'ok' : ''}" id="p${i}t">${r.solved ? `Шешілді: +${r.pts} ұпай` : r.tries ? `Талпыныс: ${r.tries}` : ''}</p>
+    <div class="box" id="p${i}h" ${r.hint ? '' : 'hidden'}>Кеңес: ${p.hint}</div><div class="box" id="p${i}s" hidden><b>Шешуі:</b><ol>${p.sol.map(s => `<li>${s}</li>`).join('')}</ol></div></div></article>`; }).join('');
+  applyFilter();
+}
+const pr = i => { const u = U(); return u.p[i] || (u.p[i] = { tries: 0, solved: false, pts: 0, hint: false, sol: false, parts: {}, at: '' }); };
+$('#plist').addEventListener('submit', e => {
+  e.preventDefault(); const i = +e.target.dataset.i, p = PROB[i]; if (needLogin()) return; const r = pr(i); let any = false;
+  p.parts.forEach((q, k) => { if (r.parts[k]) return; const el = $(`#p${i}-${k}`), fb = $(`#p${i}-${k}f`), mk = $(`#p${i}-${k}m`), j = judge(q, el);
+    if (j.empty || j.bad) { fb.className = 'fb no'; fb.textContent = j.empty ? 'Жауапты жаз.' : 'Сан жаз.'; return; } any = true;
+    if (j.ok) { r.parts[k] = true; el.disabled = true; mk.textContent = '✓'; mk.style.color = 'var(--grn)'; fb.className = 'fb ok'; fb.textContent = 'Дұрыс!'; }
+    else { mk.textContent = '✗'; mk.style.color = 'var(--red)'; fb.className = 'fb no'; fb.textContent = j.msg || 'Әзірге дұрыс емес. Бірліктерді және формуланы тексер.'; } });
+  if (!any) return; r.tries++; r.at = today(); const t = $(`#p${i}t`);
+  if (p.parts.every((q, k) => r.parts[k])) { r.solved = true; r.pts = r.sol ? 0 : Math.max(1, PTS[p.lv] - (r.hint ? 1 : 0)); t.className = 'fb ok'; t.textContent = r.pts ? `Шешілді: +${r.pts} ұпай` : 'Шешілді. Шешімді алдын ала көргендіктен ұпай берілмеді.'; e.target.querySelector('[type=submit]').disabled = true; $(`#pr${i}`).classList.add('done'); if (r.pts) toast(`+${r.pts} ұпай!`); }
+  else t.textContent = `Талпыныс: ${r.tries}`;
+  const sb = e.target.querySelector('[data-sol]'); sb.hidden = false; sb.textContent = r.solved || r.sol ? 'Шешімі мен жауабы' : 'Шешімі мен жауабы (ұпайсыз)'; save(); refresh();
+});
+$('#plist').addEventListener('click', e => {
+  const h = e.target.closest('[data-h]'); if (h) { const i = +h.dataset.h, b = $(`#p${i}h`); b.hidden = !b.hidden; const r = pr(i); if (!r.solved && !r.hint) { r.hint = true; save(); } }
+  const s = e.target.closest('[data-sol]'); if (s) { const i = +s.dataset.sol, r = pr(i); $(`#p${i}s`).hidden = false; if (!r.solved && !r.sol) { r.sol = true; save(); } s.textContent = 'Шешімі мен жауабы'; }
+});
+let pf = ''; const applyFilter = () => $$('#plist .prob').forEach(c => c.hidden = !!pf && c.dataset.sec !== pf);
+$$('[data-pf]').forEach(b => b.onclick = () => { pf = b.dataset.pf; $$('[data-pf]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); applyFilter(); });
+
+/* ================= TESTS ================= */
+let order = [];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function renderTests() {
+  order = TESTS.map(t => shuffle(t[1].slice()));
+  $('#tlist').innerHTML = TESTS.map((t, i) => `<div class="tq panel" id="tq${i}"><h4><b>${i + 1}</b>${t[0]}</h4>${order[i].map((o, k) => `<label class="opt"><input type="radio" name="t${i}" value="${esc(o)}">${o}</label>`).join('')}<p class="ex" hidden></p></div>`).join('');
+  $('#tres').textContent = ''; $('#tcheck').disabled = false; tprog();
+}
+const tprog = () => { $('#tprog').textContent = `Белгіленді: ${$$('#tlist input:checked').length} / ${TESTS.length}`; };
+$('#tlist').addEventListener('change', tprog);
+$('#tcheck').onclick = () => {
+  if (needLogin()) return; const n = $$('#tlist input:checked').length;
+  if (n < TESTS.length && !$('#tcheck').dataset.warn) { $('#tcheck').dataset.warn = 1; $('#tres').className = 'fb no'; $('#tres').textContent = `Әлі ${TESTS.length - n} сұрақ белгіленбеген. Сонда да тексеру үшін батырманы тағы бас.`; return; }
+  delete $('#tcheck').dataset.warn; let right = 0;
+  TESTS.forEach((t, i) => { const box = $('#tq' + i), sel = box.querySelector('input:checked'), ok = sel && sel.value === t[1][0]; if (ok) right++;
+    box.querySelectorAll('.opt').forEach(l => { const inp = l.querySelector('input'); inp.disabled = true; if (inp.value === t[1][0]) l.classList.add('ok'); else if (inp.checked) l.classList.add('no'); });
+    const ex = box.querySelector('.ex'); ex.hidden = false; ex.textContent = (ok ? '✓ ' : '✗ ') + t[2]; });
+  const u = U(); u.t = u.t || { best: 0 }; const better = right > (u.t.best || 0); u.t.last = right; u.t.at = today(); if (better) u.t.best = right; save(); refresh();
+  $('#tres').className = 'fb ' + (right >= 14 ? 'ok' : 'no'); $('#tres').textContent = `Нәтиже: ${right} / ${TESTS.length} (${Math.round(right / TESTS.length * 100)} %). ${better ? 'Жаңа үздік нәтиже!' : `Үздік нәтижең: ${u.t.best}.`}`; $('#tcheck').disabled = true;
+};
+$('#treset').onclick = () => { renderTests(); $('#test').scrollIntoView(); };
+
+/* ================= FUNCTIONAL LITERACY ================= */
+function renderFS() {
+  const u = U();
+  $('#fslist').innerHTML = FS.map((x, n) => `<article class="fsc panel" id="${x.id}"><div class="ctx"><span class="chip" style="align-self:flex-start">${n + 1}-тапсырма</span><h3>${x.t}</h3>${x.ctx}</div>
+  <form class="qs" data-fs="${n}" novalidate>${x.qs.map((q, k) => partHTML(x.id, q, k, u.f[x.id + '-' + k])).join('')}<div class="rowb"><button class="btn r s" type="submit">Тексеру</button></div><p class="fb" id="${x.id}t"></p></form></article>`).join('');
+}
+$('#fslist').addEventListener('submit', e => {
+  e.preventDefault(); if (needLogin()) return; const x = FS[+e.target.dataset.fs], u = U(); let gain = 0, ok = 0;
+  x.qs.forEach((q, k) => { const key = x.id + '-' + k, el = $(`#${x.id}-${k}`), fb = $(`#${x.id}-${k}f`), mk = $(`#${x.id}-${k}m`); if (u.f[key]) { ok++; return; }
+    const j = judge(q, el); if (j.empty || j.bad) { fb.className = 'fb no'; fb.textContent = j.empty ? 'Жауапты жаз.' : 'Сан жаз.'; return; }
+    if (j.ok) { u.f[key] = true; gain += 2; ok++; el.disabled = true; mk.textContent = '✓'; mk.style.color = 'var(--grn)'; fb.className = 'fb ok'; fb.textContent = 'Дұрыс! +2 ұпай'; }
+    else { mk.textContent = '✗'; mk.style.color = 'var(--red)'; fb.className = 'fb no'; fb.textContent = 'Қайта ойлан: мәтін мен кестедегі деректерді қолдан.'; } });
+  $(`#${x.id}t`).textContent = `Дұрыс: ${ok} / ${x.qs.length}`; if (gain) toast(`+${gain} ұпай!`); save(); refresh();
+});
+
+/* ================= RESULTS & RATING ================= */
+function renderMe() {
+  const u = U(), s = sc(), pc = Math.round(s.all / MAX.all * 100);
+  $('#mebox').innerHTML = logged() ? `<h3>${esc(u.name)}${u.cls ? ' · ' + esc(u.cls) : ''}</h3><div class="big"><div><b>${s.all} / ${MAX.all}</b>жалпы ұпай</div><div><b>${pc} %</b>${level(pc)}</div><div><b>${s.p} / ${MAX.p}</b>есептер</div><div><b>${s.t} / ${MAX.t}</b>тест (үздік)</div><div><b>${s.f} / ${MAX.f}</b>функционалдық сауаттылық</div><div><b>${Object.values(u.p).filter(r => r.solved).length} / 20</b>шешілген есеп</div></div>
+    <div class="meter" aria-label="Дайындық деңгейі"><i style="width:${pc}%"></i></div>
+    <div class="rowb" style="margin-top:14px"><button class="btn b s" id="cp" type="button">Нәтижені көшіру</button><button class="btn g s" id="out" type="button">Шығу</button><button class="btn g s" id="sw" type="button">Басқа оқушы</button></div><p class="fb ok" id="cpm"></p>`
+    : `<h3>Сен әлі кірген жоқсың</h3><p>Ұпай жинап, рейтингке шығу үшін аккаунт аш. Бұл 20 секунд алады.</p><div class="rowb"><button class="btn r" id="lg" type="button">Кіру / Тіркелу</button></div>`;
+  if ($('#lg')) $('#lg').onclick = () => auth();
+  if ($('#out')) $('#out').onclick = () => { DB.cur = null; save(); renderAll(); };
+  if ($('#sw')) $('#sw').onclick = () => { DB.cur = null; save(); renderAll(); auth(); };
+  if ($('#cp')) $('#cp').onclick = () => { const txt = `9 сынып БЖБ дайындық — ${u.name} ${u.cls || ''}\nЖалпы: ${s.all}/${MAX.all} (${pc} %)\nЕсептер: ${s.p}/${MAX.p}\nТест: ${s.t}/${MAX.t}\nФункционалдық сауаттылық: ${s.f}/${MAX.f}\nШешілген есептер: ${PROB.map((p, i) => (u.p[i] || {}).solved ? i + 1 : null).filter(Boolean).join(', ') || '—'}`;
+    try { navigator.clipboard.writeText(txt).then(() => $('#cpm').textContent = 'Көшірілді! Мұғаліміңе WhatsApp не Telegram арқылы жібер.', () => $('#cpm').textContent = 'Көшіру мүмкін болмады.'); } catch (e) { $('#cpm').textContent = 'Көшіру мүмкін болмады.'; } };
+  const me = logged() ? u.name.toLowerCase() : '';
+  const rows = (cloud.rows ? cloud.rows.map(r => ({ name: String(r.name), cls: String(r.cls || ''), p: +r.p || 0, t: +r.t || 0, f: +r.f || 0, all: +r.all || 0 })) : Object.values(DB.users).map(x => Object.assign({ name: x.name, cls: x.cls || '' }, sc(x)))).sort((a, b) => b.all - a.all);
+  const st = cloud.ok ? `🟢 Ортақ рейтинг: барлық құрылғы · ${cloud.at}` : cloud.ok === false ? '🔴 Сервер қолжетімсіз: осы құрылғыдағы рейтинг' : 'Рейтинг жүктелуде…';
+  $('#board').innerHTML = `<div class="rowb" style="justify-content:space-between;margin-bottom:10px"><span style="font-weight:800;font-size:14px">${st}</span><button class="btn g s" id="brf" type="button">Жаңарту</button></div>` + (rows.length ? `<table><thead><tr><th>Орын</th><th>Оқушы</th><th>Сынып</th><th>Есеп</th><th>Тест</th><th>ФС</th><th>Барлығы</th></tr></thead><tbody>${rows.map((x, i) => `<tr${x.name.toLowerCase() === me ? ' style="font-weight:800;background:var(--tint)"' : ''}><td class="num">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</td><td>${esc(x.name)}</td><td>${esc(x.cls)}</td><td class="num">${x.p}</td><td class="num">${x.t}</td><td class="num">${x.f}</td><td class="num">${x.all}</td></tr>`).join('')}</tbody></table>` : '<p style="margin:0">Әзірге ешкім тіркелмеген. Бірінші болып тіркел!</p>');
+  $('#brf').onclick = loadBoard;
+}
+function renderAll() { renderProblems(); renderTests(); renderFS(); refresh(); }
+
+/* ================= SIMULATIONS ================= */
+const probe = document.createElement('span'); probe.hidden = true; document.body.appendChild(probe);
+const C = v => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+const fit = c => { const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1, w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return { x, W: r.width, H: r.height }; };
+const txt = (x, s, px, py, col, size = 14, al = 'left') => { x.font = `800 ${size}px Nunito, sans-serif`; x.textAlign = al; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(s, px, py); };
+const circ = (x, cx, cy, r, fill, st, lw = 2.5) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); if (fill) { x.fillStyle = fill; x.fill(); } if (st) { x.strokeStyle = st; x.lineWidth = lw; x.stroke(); } };
+const arw = (x, x1, y1, x2, y2, col, w = 5) => { const a = Math.atan2(y2 - y1, x2 - x1); if (Math.hypot(x2 - x1, y2 - y1) < 4) return; x.strokeStyle = col; x.fillStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2 - Math.cos(a) * 8, y2 - Math.sin(a) * 8); x.stroke(); x.beginPath(); x.moveTo(x2, y2); x.lineTo(x2 - 14 * Math.cos(a - .45), y2 - 14 * Math.sin(a - .45)); x.lineTo(x2 - 14 * Math.cos(a + .45), y2 - 14 * Math.sin(a + .45)); x.fill(); };
+const stars = (x, W, H) => { x.fillStyle = '#0e1640'; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 70; i++) { const sx = (i * 197.3) % W, sy = (i * 113.7) % H; x.fillRect(sx, sy, i % 5 ? 1.5 : 2.5, i % 5 ? 1.5 : 2.5); } };
+let raf = 0;
+const rng = (id, label, min, max, step, val) => `<div class="rng"><label for="${id}">${label}<output id="${id}o"></output></label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
+const SIM = {
+grav: {
+  html: `<div class="lab panel"><div class="stage"><canvas id="cv"></canvas></div><div class="ctrl"><h3>Бүкіләлемдік тартылыс күші</h3><p>Жағдаятты таңда, сосын массаларды және арақашықтықты неше есе өзгертетініңді белгіле. Төменгі график F(R) — кері квадрат заңы.</p>
+    <label class="rng" for="gp"><b>Жағдаят</b></label><select id="gp"><option value="0">Екі кеме: 5·10⁷ кг, 1 км</option><option value="1">Жер мен Ай</option><option value="2">Екі оқушы: 50 кг, 1 м</option><option value="3">Жер мен 1 кг дене (бетте)</option></select>
+    ${rng('gk1', '1-дененің массасы ×', .5, 3, .5, 1)}${rng('gk2', '2-дененің массасы ×', .5, 3, .5, 1)}${rng('gkr', 'Арақашықтық ×', .5, 4, .5, 1)}
+    <div class="read" id="rd"></div><div class="res" id="rs"></div></div></div>`,
+  run() { const P = [[5e7, 5e7, 1e3, 'кеме', 'кеме'], [6e24, 7.35e22, 3.84e8, 'Жер', 'Ай'], [50, 50, 1, 'оқушы', 'оқушы'], [6e24, 1, 6.4e6, 'Жер', '1 кг']];
+    const V = id => +$('#' + id).value, out = () => ['gk1', 'gk2', 'gkr'].forEach(id => $('#' + id + 'o').textContent = f(V(id), 1)); $$('#simbox input').forEach(i => i.oninput = out); out();
+    const cv = $('#cv');
+    const tick = () => { const p = P[+$('#gp').value], k1 = V('gk1'), k2 = V('gk2'), kr = V('gkr'), F0 = G * p[0] * p[1] / p[2] ** 2, F = F0 * k1 * k2 / kr ** 2, rel = k1 * k2 / kr ** 2;
+      const { x, W, H } = fit(cv); stars(x, W, H); const cy = H * .32, mid = W / 2, d = Math.min(W * .38, 70 * kr + 30), r1 = 18 + 10 * Math.sqrt(k1) * (p[0] > p[1] ? 1.6 : 1), r2 = 18 + 10 * Math.sqrt(k2);
+      const x1 = mid - d, x2 = mid + d; circ(x, x1, cy, r1, '#1d4ed8', '#fff'); circ(x, x2, cy, r2, '#d62839', '#fff'); txt(x, p[3], x1, cy + r1 + 16, '#fff', 13, 'center'); txt(x, p[4], x2, cy + r2 + 16, '#fff', 13, 'center');
+      const L = Math.max(10, Math.min(d - 30, 22 * Math.sqrt(rel) * 2)); arw(x, x1 + r1, cy, x1 + r1 + L, cy, '#ffd23f'); arw(x, x2 - r2, cy, x2 - r2 - L, cy, '#ffd23f');
+      x.strokeStyle = 'rgba(255,255,255,.6)'; x.setLineDash([5, 5]); x.lineWidth = 1.5; x.beginPath(); x.moveTo(x1, cy + r1 + 34); x.lineTo(x2, cy + r1 + 34); x.stroke(); x.setLineDash([]); txt(x, `R × ${f(kr, 1)}`, mid, cy + r1 + 46, '#fff', 13, 'center');
+      const b = { x: 54, y: H * .62, w: W - 80, h: H * .3 }; x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.moveTo(b.x, b.y); x.lineTo(b.x, b.y + b.h); x.lineTo(b.x + b.w, b.y + b.h); x.stroke();
+      txt(x, 'F/F₀', b.x + 6, b.y - 4, '#fff', 13); txt(x, 'R/R₀', b.x + b.w, b.y + b.h + 14, '#fff', 13, 'right');
+      x.strokeStyle = '#ffd23f'; x.lineWidth = 3; x.beginPath(); for (let i = 0; i <= 100; i++) { const q = .5 + i * .035, y = Math.min(4, 1 / q ** 2) / 4; const px = b.x + (q - .5) / 3.5 * b.w, py = b.y + b.h - y * b.h; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke();
+      const cyv = Math.min(4, 1 / kr ** 2) / 4; circ(x, b.x + (kr - .5) / 3.5 * b.w, b.y + b.h - cyv * b.h, 6, '#d62839', '#fff', 2);
+      $('#rd').innerHTML = `<div>F<b>${sci(F)} Н</b></div><div>F / F₀<b>${f(rel, 3)}</b></div>`; $('#rs').textContent = `F = G·m₁m₂/R²: массалар ${f(k1 * k2, 2)} есе, R² ${f(kr * kr, 2)} есе ⇒ күш ${rel >= 1 ? f(rel, 2) + ' есе артты' : f(1 / rel, 2) + ' есе кеміді'}.`;
+      raf = requestAnimationFrame(tick); }; tick(); } },
+cannon: {
+  html: `<div class="lab panel"><div class="stage"><canvas id="cv"></canvas></div><div class="ctrl"><h3>Ньютонның зеңбірегі</h3><p>Тау басынан снарядты горизонталь атамыз. Жылдамдықты өзгертіп, «Ату» бас: Жерге құлай ма, шеңбер не эллипс орбитаға шыға ма, әлде мүлдем ұшып кете ме?</p>
+    ${rng('cv0', 'Бастапқы жылдамдық ϑ', 2, 13, .1, 7.7)}${rng('ch', 'Ату биіктігі h', 200, 3000, 100, 400)}
+    <div class="rowb"><button class="btn r" id="fire" type="button">Ату</button><button class="btn g" id="v1b" type="button">ϑ₁ қою</button><button class="btn g" id="v2b" type="button">ϑ₂ қою</button><button class="btn g" id="clr" type="button">Тазалау</button></div>
+    <div class="read" id="rd"></div><div class="res" id="rs">Жылдамдықты таңдап, «Ату» бас.</div></div></div>`,
+  run() { const v0 = () => +$('#cv0').value, hh = () => +$('#ch').value * 1000, out = () => { $('#cv0o').textContent = f(v0(), 1) + ' км/с'; $('#cho').textContent = f(+$('#ch').value, 0) + ' км'; };
+    $$('#simbox input').forEach(i => i.oninput = out); out();
+    const v1 = () => Math.sqrt(GM / (RE + hh()));
+    $('#v1b').onclick = () => { $('#cv0').value = (v1() / 1000).toFixed(2); out(); }; $('#v2b').onclick = () => { $('#cv0').value = (Math.SQRT2 * v1() / 1000).toFixed(2); out(); };
+    let shots = [], cur = null;
+    $('#fire').onclick = () => { const r0 = RE + hh(), v = v0() * 1000, E = v * v / 2 - GM / r0; cur = { x: 0, y: r0, vx: v, vy: 0, tr: [[0, r0]], t: 0, done: false, E, v, kind: '' }; shots.push(cur); if (shots.length > 5) shots.shift(); $('#rs').textContent = 'Ұшып барады…'; };
+    $('#clr').onclick = () => { shots = []; cur = null; $('#rs').textContent = 'Жылдамдықты таңдап, «Ату» бас.'; };
+    const cv = $('#cv'), cols = ['#ffd23f', '#4fd18b', '#ff5a67', '#6f9bff', '#f0abfc'];
+    const tick = () => { const { x, W, H } = fit(cv); stars(x, W, H); const sc = Math.min(W, H) * .2 / RE, cx = W / 2, cy = H / 2;
+      if (cur && !cur.done) { for (let s = 0; s < 15; s++) { const dt = 4, r = Math.hypot(cur.x, cur.y), a = -GM / r ** 3; cur.vx += a * cur.x * dt; cur.vy += a * cur.y * dt; cur.x += cur.vx * dt; cur.y += cur.vy * dt; cur.t += dt;
+          const rr = Math.hypot(cur.x, cur.y); if (rr < RE) { cur.done = true; cur.kind = 'Жерге құлады'; break; } if (rr > 40 * RE || cur.t > 4e5) { cur.done = true; cur.kind = cur.E >= 0 ? 'Жерден ұшып кетті' : 'Өте ұзын эллипс орбита'; break; }
+          if (cur.t > 120 && Math.hypot(cur.x - cur.tr[0][0], cur.y - cur.tr[0][1]) < 1.5e5 && cur.t > 2000) { cur.done = true; const e = Math.abs(cur.v - v1()) / v1(); cur.kind = e < .01 ? 'Шеңбер орбита' : 'Эллипс орбита'; break; } }
+        cur.tr.push([cur.x, cur.y]); if (cur.done) $('#rs').textContent = `${cur.kind}! ϑ = ${f(cur.v / 1000, 2)} км/с. ${cur.E >= 0 ? 'Энергия оң: ϑ ≥ ϑ₂.' : ''}`; }
+      const eg = x.createRadialGradient(cx - RE * sc * .3, cy - RE * sc * .3, 4, cx, cy, RE * sc); eg.addColorStop(0, '#6cc1ff'); eg.addColorStop(1, '#123a96'); circ(x, cx, cy, RE * sc, eg, '#fff', 2);
+      x.fillStyle = '#4caf50'; x.beginPath(); x.ellipse(cx - RE * sc * .3, cy + RE * sc * .1, RE * sc * .35, RE * sc * .22, .6, 0, 7); x.fill();
+      const th = hh() * sc; x.fillStyle = '#9aa3ad'; x.beginPath(); x.moveTo(cx - 18, cy - RE * sc + 4); x.lineTo(cx, cy - RE * sc - th); x.lineTo(cx + 18, cy - RE * sc + 4); x.fill();
+      shots.forEach((s, i) => { x.strokeStyle = cols[i % 5]; x.lineWidth = 2.5; x.beginPath(); s.tr.forEach(([a, b], k) => k ? x.lineTo(cx + a * sc, cy - b * sc) : x.moveTo(cx + a * sc, cy - b * sc)); x.stroke(); circ(x, cx + s.x * sc, cy - s.y * sc, 5, cols[i % 5], '#fff', 1.5); });
+      circ(x, cx, cy - RE * sc - th, 6, '#d62839', '#fff', 2);
+      const v1v = v1() / 1000; $('#rd').innerHTML = `<div>Осы биіктіктегі ϑ₁<b>${f(v1v, 2)} км/с</b></div><div>ϑ₂ = √2·ϑ₁<b>${f(v1v * Math.SQRT2, 2)} км/с</b></div><div>Ұшу уақыты<b>${cur ? f(cur.t / 60, 0) : 0} мин</b></div><div>Биіктік<b>${cur ? f((Math.hypot(cur.x, cur.y) - RE) / 1000, 0) : f(hh() / 1000, 0)} км</b></div>`;
+      raf = requestAnimationFrame(tick); }; tick(); } },
+lift: {
+  html: `<div class="lab panel"><div class="stage" style="background:#dbeafe"><canvas id="cv"></canvas></div><div class="ctrl"><h3>Лифттегі салмақ</h3><p>Лифттің қозғалысын таңда. Таразы салмақты көрсетеді: P = m(g + a), мұнда a жоғары бағытталса «+», төмен бағытталса «−».</p>
+    <label class="rng" for="lm"><b>Лифттің қозғалысы</b></label><select id="lm"><option value="0">Тыныштық / бірқалыпты</option><option value="1">Жоғары үдемелі (a ↑)</option><option value="2">Жоғары қарай тежелу (a ↓)</option><option value="3">Төмен үдемелі (a ↓)</option><option value="4">Төмен қарай тежелу (a ↑)</option><option value="5">Трос үзілді: еркін түсу</option></select>
+    ${rng('la', 'Үдеудің модулі a', 0, 10, .5, 2)}${rng('lmass', 'Адамның массасы m', 30, 100, 5, 60)}
+    <div class="read" id="rd"></div><div class="res" id="rs"></div></div></div>`,
+  run() { const out = () => { $('#lao').textContent = f(+$('#la').value, 1) + ' м/с²'; $('#lmasso').textContent = $('#lmass').value + ' кг'; }; $$('#simbox input').forEach(i => i.oninput = out); out();
+    const cv = $('#cv'); let t0 = performance.now(), y = 0;
+    const tick = now => { const mode = +$('#lm').value, am = mode === 5 ? 10 : mode === 0 ? 0 : +$('#la').value, m = +$('#lmass').value, sign = [0, 1, -1, -1, 1, -1][mode], ay = sign * am, vdir = [0, 1, 1, -1, -1, -1][mode], P = Math.max(0, m * (10 + ay)), k = P / (m * 10);
+      const t = (now - t0) / 1000; y += vdir * (mode === 5 ? 120 : 60) * .016;
+      const { x, W, H } = fit(cv); x.fillStyle = '#dbeafe'; x.fillRect(0, 0, W, H); const sw = Math.min(260, W * .5), sx = W * .36 - sw / 2;
+      x.fillStyle = '#94a3b8'; x.fillRect(sx - 12, 0, sw + 24, H); for (let i = -1; i < H / 120 + 2; i++) { const fy = ((i * 120 + y) % (H + 120) + H + 120) % (H + 120) - 60; x.fillStyle = '#64748b'; x.fillRect(sx - 12, fy, sw + 24, 6); }
+      const cyb = H * .18, chh = H * .66; x.fillStyle = '#fff'; x.strokeStyle = '#111'; x.lineWidth = 3; x.fillRect(sx, cyb, sw, chh); x.strokeRect(sx, cyb, sw, chh);
+      if (mode !== 5) { x.strokeStyle = '#111'; x.lineWidth = 3; x.beginPath(); x.moveTo(sx + sw / 2, 0); x.lineTo(sx + sw / 2, cyb); x.stroke(); }
+      const fl = cyb + chh - 16, comp = Math.min(14, k * 4); x.fillStyle = '#1f2937'; x.fillRect(sx + sw / 2 - 50, fl - 10 + comp * .3, 100, 12);
+      const px = sx + sw / 2, feet = fl - 10 + comp * .3; x.fillStyle = '#1d4ed8'; x.fillRect(px - 16, feet - 80, 32, 56); x.fillStyle = '#111'; x.fillRect(px - 14, feet - 26, 10, 26); x.fillRect(px + 4, feet - 26, 10, 26); circ(x, px, feet - 96, 15, '#fcd34d', '#111');
+      x.fillStyle = '#111'; x.fillRect(sx + sw / 2 - 40, fl + 4, 80, 22); txt(x, `${f(P / 10, 1)} кг`, sx + sw / 2, fl + 15, '#4fd18b', 15, 'center');
+      arw(x, px - 40, feet - 60, px - 40, feet - 60 + m * 10 / 12, '#d62839'); txt(x, 'mg', px - 48, feet - 50 + m * 10 / 12, '#d62839', 14, 'right');
+      if (P > 1) arw(x, px + 40, feet, px + 40, feet - P / 12, '#178a4c'); txt(x, 'N = P', px + 48, feet - P / 12 - 8, '#178a4c', 14, 'left');
+      const ax = sx + sw + 50; if (ay) { arw(x, ax, H * .5, ax, H * .5 - Math.sign(ay) * 60, '#f59e0b', 6); txt(x, 'a', ax + 12, H * .5 - Math.sign(ay) * 50, '#111', 16); }
+      if (vdir) { arw(x, ax + 40, H * .5, ax + 40, H * .5 - vdir * 60, '#6b7280', 4); txt(x, 'ϑ', ax + 52, H * .5 - vdir * 50, '#111', 16); }
+      $('#rd').innerHTML = `<div>Салмақ P<b>${f(P, 0)} Н</b></div><div>Ауырлық күші mg<b>${f(m * 10, 0)} Н</b></div><div>Таразы көрсетеді<b>${f(P / 10, 1)} кг</b></div><div>Асқын жүктеме k<b>${f(k, 2)}</b></div>`;
+      $('#rs').textContent = mode === 5 ? 'Салмақсыздық: P = m(g − g) = 0. Ауырлық күші әсер етіп тұр, бірақ таразы 0 көрсетеді!' : ay > 0 ? `Үдеу жоғары: P = m(g + a) = ${f(P, 0)} Н > mg` : ay < 0 ? `Үдеу төмен: P = m(g − a) = ${f(P, 0)} Н < mg` : 'a = 0: P = mg';
+      raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick); } }
+};
+const openSim = id => { cancelAnimationFrame(raf); $$('#simtabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.s === id))); $('#simbox').innerHTML = SIM[id].html; SIM[id].run(); };
+$$('#simtabs .tab').forEach(b => b.onclick = () => openSim(b.dataset.s));
+openSim('grav');
+renderAll();
+loadBoard(); setInterval(loadBoard, 60000);
+}
+</script>
+</body>
+</html>
